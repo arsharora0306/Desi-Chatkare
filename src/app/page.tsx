@@ -3,16 +3,15 @@
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import {
-  animateHeroEntrance,
   animateParallaxElements,
   animateSectionReveals,
 } from "@/animations/gsapChoreography";
 import { animateScrollObjects2030 } from "@/animations/scrollObjects2030";
-import { Preloader } from "@/components/sections/Preloader";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { StorySection } from "@/components/sections/StorySection";
 import { FoodDiscoverySection } from "@/components/sections/FoodDiscoverySection";
+import { ChaatLabSection } from "@/components/sections/ChaatLabSection";
 import { InteractiveMenuSection } from "@/components/sections/InteractiveMenuSection";
 import { SignatureShowcaseSection } from "@/components/sections/SignatureShowcaseSection";
 import { BrandIntroSection } from "@/components/sections/BrandIntroSection";
@@ -24,6 +23,9 @@ import { InstagramSection } from "@/components/sections/InstagramSection";
 import { LocationContactSection } from "@/components/sections/LocationContactSection";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { OrderModal } from "@/components/ui/OrderModal";
+import { FloatingActionStack } from "@/components/ui/FloatingActionStack";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { ScrollCurvedRibbon } from "@/components/ui/ScrollCurvedRibbon";
 
 export default function HomePage() {
   const [isOrderOpen, setIsOrderOpen] = useState(false);
@@ -31,13 +33,11 @@ export default function HomePage() {
 
   useGSAP(
     () => {
-      const cleanupHero = animateHeroEntrance(mainRef);
       const cleanupReveals = animateSectionReveals(mainRef);
       const cleanupParallax = animateParallaxElements(mainRef);
       const cleanupScrollObjects = animateScrollObjects2030(mainRef);
 
       return () => {
-        cleanupHero();
         cleanupReveals();
         cleanupParallax();
         cleanupScrollObjects();
@@ -50,18 +50,18 @@ export default function HomePage() {
   const closeOrderModal = () => setIsOrderOpen(false);
 
   return (
-    <div className="min-h-screen bg-warm-cream text-charcoal-ink">
-      {/* Section 1: Animated Brand Intro */}
-      <Preloader />
-
-      {/* Section 2: Floating Navigation Bar */}
+    <div className="min-h-screen overflow-x-hidden bg-warm-cream pb-24 text-charcoal-ink">
+      <CustomCursor />
+      {/* Floating Navigation Bar */}
       <Navbar onOpenOrderModal={openOrderModal} />
 
-      <main ref={mainRef}>
+      <main ref={mainRef} className="overflow-x-hidden">
         {/* Wave 1: Sections 3–5 */}
         <HeroSection onOpenOrderModal={openOrderModal} />
         <StorySection />
         <FoodDiscoverySection onOpenOrderModal={openOrderModal} />
+        <ChaatLabSection />
+        <ScrollCurvedRibbon />
 
         {/* Wave 2: Sections 6–10 */}
         <InteractiveMenuSection />
@@ -81,6 +81,7 @@ export default function HomePage() {
       <FooterSection onOpenOrderModal={openOrderModal} />
 
       <OrderModal isOpen={isOrderOpen} onClose={closeOrderModal} />
+      <FloatingActionStack />
     </div>
   );
 }

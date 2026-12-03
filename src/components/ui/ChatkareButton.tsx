@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion } from "motion/react";
+import { useRef, type PointerEvent, type ReactNode } from "react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 
 export type ChatkareButtonVariant =
   | "red"
@@ -27,11 +27,11 @@ export interface ChatkareButtonProps {
 }
 
 const VARIANT_CLASSES: Record<ChatkareButtonVariant, string> = {
-  red: "bg-chatkare-red text-pure-white hover:bg-[#d32524]",
-  yellow: "bg-mango-yellow text-charcoal-ink hover:bg-[#f2ae00]",
-  orange: "bg-masala-orange text-pure-white hover:bg-[#ec6300]",
+  red: "bg-chatkare-red text-white hover:bg-[#d32524]",
+  yellow: "bg-mango-yellow text-[#1A1A1A] hover:bg-[#eab015]",
+  orange: "bg-masala-orange text-white hover:bg-[#ec6300]",
   cream: "bg-warm-cream text-charcoal-ink hover:bg-pure-white",
-  dark: "bg-charcoal-ink text-warm-cream hover:bg-[#2a2421]",
+  dark: "bg-charcoal-ink text-warm-cream hover:opacity-90",
 };
 
 const SIZE_CLASSES: Record<ChatkareButtonSize, string> = {
@@ -40,15 +40,11 @@ const SIZE_CLASSES: Record<ChatkareButtonSize, string> = {
   lg: "px-8 py-4 text-lg gap-3",
 };
 
-const SPRING_TRANSITION = {
-  type: "spring" as const,
-  stiffness: 450,
-  damping: 24,
-};
+const MAGNETIC_SPRING = { stiffness: 320, damping: 22, mass: 0.4 };
 
 /**
- * Tactile pop-art button with thick Charcoal Ink border, hard offset shadow,
- * and Motion spring hover/tap physics.
+ * Tactile neo-brutalist pill button with magnetic cursor-pull physics on desktop
+ * (`pointer: fine`) and snappy offset-shadow hover lift.
  */
 export function ChatkareButton({
   children,
@@ -63,10 +59,41 @@ export function ChatkareButton({
   className = "",
   ariaLabel,
 }: ChatkareButtonProps) {
+  const ref = useRef<HTMLElement>(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, MAGNETIC_SPRING);
+  const y = useSpring(rawY, MAGNETIC_SPRING);
+
+  const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (disabled || e.pointerType !== "mouse") return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+    rawX.set(dx);
+    rawY.set(dy);
+  };
+
+  const handlePointerLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
   const baseClasses = [
-    "inline-flex items-center justify-center rounded-full font-display font-extrabold tracking-wide uppercase",
-    "border-[3px] border-charcoal-ink shadow-[5px_5px_0px_#181412]",
-    "cursor-pointer select-none transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango-yellow",
+    "inline-flex items-center justify-center rounded-full font-display font-bold tracking-tight",
+    "border-[1.5px] border-charcoal-ink shadow-[4px_4px_0px_var(--card-shadow)]",
+    "cursor-pointer select-none transition-colors duration-150",
+    "hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_var(--card-shadow)]",
+    "active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_var(--card-shadow)]",
+    "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango-yellow/60",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
@@ -74,14 +101,6 @@ export function ChatkareButton({
   ]
     .filter(Boolean)
     .join(" ");
-
-  const motionProps = disabled
-    ? {}
-    : {
-        whileHover: { x: -2, y: -2, boxShadow: "7px 7px 0px #181412" },
-        whileTap: { x: 3, y: 3, boxShadow: "2px 2px 0px #181412" },
-        transition: SPRING_TRANSITION,
-      };
 
   const content = (
     <>
@@ -94,13 +113,17 @@ export function ChatkareButton({
     const isExternal = external || href.startsWith("http");
     return (
       <motion.a
+        ref={ref as React.RefObject<HTMLAnchorElement>}
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
         onClick={onClick}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={{ x, y }}
+        whileTap={disabled ? undefined : { scale: 0.985 }}
         aria-label={ariaLabel}
         className={baseClasses}
-        {...motionProps}
       >
         {content}
       </motion.a>
@@ -109,12 +132,16 @@ export function ChatkareButton({
 
   return (
     <motion.button
+      ref={ref as React.RefObject<HTMLButtonElement>}
       type={type}
       disabled={disabled}
       onClick={onClick}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ x, y }}
+      whileTap={disabled ? undefined : { scale: 0.985 }}
       aria-label={ariaLabel}
       className={baseClasses}
-      {...motionProps}
     >
       {content}
     </motion.button>

@@ -31,17 +31,17 @@ const BRAND_VALUES = [
  */
 export function BrandIntroSection() {
   return (
-    <section className="relative border-t-[3px] border-charcoal-ink bg-warm-cream py-16 sm:py-24">
+    <section className="relative border-t border-charcoal-ink/10 bg-warm-cream py-16 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="pop-card-lg relative overflow-hidden rounded-3xl bg-pure-white p-8 sm:p-12">
-          {/* Geometric Corner Accents */}
+        <div className="pop-card-lg relative overflow-hidden rounded-[2rem] bg-pure-white p-8 sm:p-12">
+          {/* Soft Geometric Corner Accents */}
           <div
             aria-hidden="true"
-            className="absolute -right-8 -top-8 h-28 w-28 rounded-full border-[3px] border-charcoal-ink bg-mango-yellow/40"
+            className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-mango-yellow/25 blur-xl"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-6 -left-6 h-20 w-20 rotate-12 rounded-2xl border-[3px] border-charcoal-ink bg-chatkare-red/20"
+            className="absolute -bottom-6 -left-6 h-24 w-24 rounded-full bg-chatkare-red/15 blur-xl"
           />
 
           <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -69,10 +69,10 @@ export function BrandIntroSection() {
               {BRAND_VALUES.map((item) => (
                 <div
                   key={item.code}
-                  className="flex items-start gap-4 rounded-2xl border-[2.5px] border-charcoal-ink bg-warm-cream p-4 sm:p-5"
+                  className="flex items-start gap-4 rounded-2xl border border-charcoal-ink/10 bg-warm-cream/75 p-4 sm:p-5"
                 >
                   <span
-                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal-ink font-display text-base font-extrabold ${item.accent}`}
+                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-display text-base font-extrabold ${item.accent}`}
                   >
                     {item.code}
                   </span>

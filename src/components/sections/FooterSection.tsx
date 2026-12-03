@@ -26,8 +26,8 @@ const FOOTER_LINKS = [
  */
 export function FooterSection({ onOpenOrderModal }: FooterSectionProps) {
   return (
-    <footer className="relative overflow-hidden border-t-[3px] border-charcoal-ink bg-chatkare-red text-pure-white halftone-bg">
-      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <footer className="relative overflow-hidden border-t border-charcoal-ink/10 bg-chatkare-red text-pure-white halftone-bg">
+      <div className="mx-auto w-full max-w-6xl px-5 pt-16 pb-28 sm:px-8 sm:pt-20 sm:pb-28">
         {/* Top Finale Stage */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -38,7 +38,7 @@ export function FooterSection({ onOpenOrderModal }: FooterSectionProps) {
         >
           <div className="space-y-4 lg:col-span-8">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-[3px] border-charcoal-ink bg-pure-white">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-charcoal-ink/15 bg-pure-white shadow-sm">
                 <Image
                   src={brandData.assets.circularLogo}
                   alt={`${brandData.name} circular logo`}
@@ -47,15 +47,9 @@ export function FooterSection({ onOpenOrderModal }: FooterSectionProps) {
                   className="object-cover"
                 />
               </div>
-              <div className="relative h-12 w-44 shrink-0">
-                <Image
-                  src={brandData.assets.wordmark}
-                  alt={brandData.name}
-                  fill
-                  sizes="176px"
-                  className="object-contain object-left"
-                />
-              </div>
+              <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-charcoal-ink">
+                {brandData.name}
+              </span>
             </div>
 
             <PunjabiBadge variant="yellow" tilt="left">
@@ -87,18 +81,20 @@ export function FooterSection({ onOpenOrderModal }: FooterSectionProps) {
             </div>
           </div>
 
-          {/* Official Chef Mascot (object-contain, zero distortion) */}
-          <div className="mx-auto flex w-full max-w-[220px] items-center justify-center rounded-3xl border-[3px] border-charcoal-ink bg-mango-yellow/35 p-3 shadow-[5px_5px_0px_#181412] lg:col-span-4">
-            <div className="relative aspect-square w-full">
-              <Image
-                src={brandData.assets.chefMascot}
-                alt={`${brandData.name} Chef Mascot`}
-                fill
-                sizes="220px"
-                className="object-contain p-1"
-              />
+          {/* Official Chef Mascot (seamless unboxed, object-contain) */}
+          {brandData.showMascot && (
+            <div className="mx-auto flex w-full max-w-[220px] items-center justify-center lg:col-span-4">
+              <div className="relative aspect-square w-full">
+                <Image
+                  src={brandData.assets.chefMascot}
+                  alt={`${brandData.name} Chef Mascot`}
+                  fill
+                  sizes="220px"
+                  className="object-contain drop-shadow-[0_18px_28px_rgba(23,19,17,0.2)]"
+                />
+              </div>
             </div>
-          </div>
+          )}
         </motion.div>
 
         {/* Bottom Links & Copyright Row */}
@@ -123,7 +119,7 @@ export function FooterSection({ onOpenOrderModal }: FooterSectionProps) {
               href={brandData.links.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal-ink bg-mango-yellow px-3.5 py-1.5 font-display text-xs font-extrabold uppercase text-charcoal-ink shadow-[3px_3px_0px_#181412] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 rounded-full bg-mango-yellow px-3.5 py-1.5 font-display text-xs font-bold uppercase text-charcoal-ink shadow-sm transition-transform hover:-translate-y-0.5"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -145,7 +141,7 @@ export function FooterSection({ onOpenOrderModal }: FooterSectionProps) {
               href={brandData.links.zomato}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal-ink bg-pure-white px-3.5 py-1.5 font-display text-xs font-extrabold uppercase text-charcoal-ink shadow-[3px_3px_0px_#181412] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 rounded-full bg-pure-white px-3.5 py-1.5 font-display text-xs font-bold uppercase text-charcoal-ink shadow-sm transition-transform hover:-translate-y-0.5"
             >
               Zomato <ExternalLink className="h-3 w-3" />
             </a>
@@ -153,7 +149,7 @@ export function FooterSection({ onOpenOrderModal }: FooterSectionProps) {
               href={brandData.links.swiggy}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal-ink bg-masala-orange px-3.5 py-1.5 font-display text-xs font-extrabold uppercase text-pure-white shadow-[3px_3px_0px_#181412] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 rounded-full bg-masala-orange px-3.5 py-1.5 font-display text-xs font-bold uppercase text-pure-white shadow-sm transition-transform hover:-translate-y-0.5"
             >
               Swiggy <ExternalLink className="h-3 w-3" />
             </a>

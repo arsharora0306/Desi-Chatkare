@@ -1,12 +1,31 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="day"] {
   --chatkare-red: #e62e2d;
   --mango-yellow: #ffb800;
   --masala-orange: #ff6b00;
-  --warm-cream: #fff8eb;
+  --warm-cream: #f7f1e3;
   --pure-white: #ffffff;
-  --charcoal-ink: #181412;
+  --charcoal-ink: #1c1917;
+
+  --card-border: rgba(28, 25, 23, 0.1);
+  --card-shadow: #1c1917;
+
+  --background: var(--warm-cream);
+  --foreground: var(--charcoal-ink);
+}
+
+[data-theme="night"] {
+  --chatkare-red: #e62e2d;
+  --mango-yellow: #ffb800;
+  --masala-orange: #ff5500;
+  --warm-cream: #14110f;
+  --pure-white: #1f1a17;
+  --charcoal-ink: #f7f1e3;
+
+  --card-border: rgba(255, 184, 0, 0.22);
+  --card-shadow: #ff5500;
 
   --background: var(--warm-cream);
   --foreground: var(--charcoal-ink);
@@ -24,39 +43,77 @@
   --color-charcoal-ink: var(--charcoal-ink);
 
   --font-display: var(--font-display), sans-serif;
+  --font-editorial: var(--font-editorial), serif;
   --font-sans: var(--font-sans), sans-serif;
-  --font-gurmukhi: var(--font-baloo-paaji), var(--font-noto-gurmukhi), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+  --font-gurmukhi: var(--font-gurmukhi), sans-serif;
 }
 
 ::selection {
   background-color: var(--mango-yellow);
-  color: var(--charcoal-ink);
+  color: #1c1917;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 body {
   background-color: var(--warm-cream);
   color: var(--charcoal-ink);
   font-family: var(--font-sans), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Pop-Art Card Utilities */
+/* Display Heading Tight Tracking */
+.font-display {
+  letter-spacing: -0.03em;
+}
+
+/* Fixed SVG Noise Texture */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editorial Depth Containers (Unboxed, no repetitive thick black cages) */
 .pop-card {
-  border: 3px solid #181412;
-  box-shadow: 6px 6px 0px #181412;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: 0 18px 44px -18px rgba(28, 25, 23, 0.14);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease;
 }
 
 .pop-card-lg {
-  border: 3px solid #181412;
-  box-shadow: 10px 10px 0px #181412;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px -22px rgba(28, 25, 23, 0.18);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease;
 }
 
-/* Pure CSS Halftone Dot Pattern */
+/* Subtle Halftone Texture */
 .halftone-bg {
   background-image: radial-gradient(
-    rgba(24, 20, 18, 0.09) 1.5px,
-    transparent 1.5px
+    rgba(28, 25, 23, 0.05) 1.25px,
+    transparent 1.25px
   );
-  background-size: 16px 16px;
+  background-size: 18px 18px;
+}
+
+[data-theme="night"] .halftone-bg {
+  background-image: radial-gradient(
+    rgba(255, 184, 0, 0.07) 1.25px,
+    transparent 1.25px
+  );
 }
 
 /* GPU-Accelerated Marquee Animations */
@@ -79,12 +136,12 @@ body {
 }
 
 .animate-marquee-left {
-  animation: marquee-left 24s linear infinite;
+  animation: marquee-left 26s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-right {
-  animation: marquee-right 24s linear infinite;
+  animation: marquee-right 26s linear infinite;
   will-change: transform;
 }
 

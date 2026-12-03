@@ -33,7 +33,7 @@ const INSTA_FRAMES: readonly {
   readonly rotate: string;
 }[] = [
   {
-    slotId: "chatkara-reel-1",
+    slotId: "samosa-chaat-ai",
     phrase: "KI GAL AA?",
     gurmukhi: "ਕੀ ਗੱਲ ਆ?",
     caption: "Street-food energy straight from Kharar",
@@ -41,7 +41,7 @@ const INSTA_FRAMES: readonly {
     rotate: "-rotate-2",
   },
   {
-    slotId: "golgappe-ai",
+    slotId: "kulcha-ai",
     phrase: "OYE HOYE!",
     gurmukhi: "ਓਏ ਹੋਏ!",
     caption: "Fresh chaat, sizzlers & daily chatkara vibes",
@@ -49,10 +49,10 @@ const INSTA_FRAMES: readonly {
     rotate: "rotate-2",
   },
   {
-    slotId: "chatkara-reel-2",
+    slotId: "feast-ai",
     phrase: "CHAKH LO JI!",
     gurmukhi: "ਚੱਖ ਲਓ ਜੀ!",
-    caption: "Tag @desi.chatkare on your foodie reels",
+    caption: "Tag @desi.chatkare on your foodie clips",
     bg: "bg-masala-orange text-pure-white",
     rotate: "-rotate-1",
   },
@@ -64,9 +64,9 @@ const INSTA_FRAMES: readonly {
  */
 export function InstagramSection() {
   return (
-    <section className="relative border-t-[3px] border-charcoal-ink bg-mango-yellow py-16 sm:py-24 halftone-bg">
+    <section className="relative border-t border-charcoal-ink/10 bg-gradient-to-b from-mango-yellow/75 to-warm-cream py-16 sm:py-24 halftone-bg">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="pop-card-lg rounded-[2rem] bg-warm-cream p-6 sm:p-10">
+        <div className="pop-card-lg rounded-[2.25rem] bg-warm-cream/95 p-6 sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="space-y-3">
               <PunjabiBadge

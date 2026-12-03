@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Film, Sparkles } from "lucide-react";
+import { Film, Play, Sparkles } from "lucide-react";
 import { aiMediaSlots, type AiMediaSlotId } from "@/lib/aiMediaSlots";
 
 export interface AiMediaSlotProps {
@@ -10,9 +10,8 @@ export interface AiMediaSlotProps {
 }
 
 /**
- * Renders an AI `.webp` image (`loading="lazy"`) or `.mp4` looping video
- * (paused off-screen via `IntersectionObserver`), with a high-contrast
- * stylized fallback visual when the asset is not yet in `public/media/`.
+ * Renders a food `.webp`/`.jpg`/`.png` image (`loading="lazy"`) or looping `.mp4`/`.webm` video
+ * with a real photography poster thumbnail, animated play indicator, and `IntersectionObserver` pause/resume.
  */
 export function AiMediaSlot({
   slotId,
@@ -56,22 +55,35 @@ export function AiMediaSlot({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden rounded-2xl border-[2.5px] border-charcoal-ink ${slot.accentBg} ${className}`}
+      className={`relative overflow-hidden rounded-[20px] border-[1.5px] border-charcoal-ink shadow-[4px_4px_0px_#1A1A1A] ${slot.accentBg} ${className}`}
     >
       {!mediaFailed ? (
         slot.kind === "video" ? (
-          <video
-            ref={videoRef}
-            src={slot.src}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-label={slot.alt}
-            onError={() => setMediaFailed(true)}
-            className="h-full w-full object-cover"
-          />
+          <>
+            {slot.poster && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={slot.poster}
+                alt=""
+                loading="lazy"
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+            <video
+              ref={videoRef}
+              src={slot.src}
+              poster={slot.poster}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label={slot.alt}
+              onError={() => setMediaFailed(true)}
+              className="relative z-[1] h-full w-full object-cover"
+            />
+          </>
         ) : (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
@@ -84,7 +96,7 @@ export function AiMediaSlot({
         )
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center p-5 text-center halftone-bg">
-          <div className="mb-2 inline-flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-charcoal-ink bg-mango-yellow text-charcoal-ink shadow-[3px_3px_0px_#181412]">
+          <div className="mb-2 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-charcoal-ink/15 bg-mango-yellow text-charcoal-ink shadow-sm">
             {slot.kind === "video" ? (
               <Film className="h-6 w-6" />
             ) : (
@@ -97,16 +109,19 @@ export function AiMediaSlot({
           <p className="font-display text-base font-extrabold uppercase leading-tight">
             {slot.title}
           </p>
-          <span className="mt-2 inline-block rounded-full border-2 border-charcoal-ink bg-pure-white px-3 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-wider text-charcoal-ink">
-            AI Visual Slot — Ready for Asset
-          </span>
         </div>
       )}
 
-      {/* Honest Illustrative Badge Overlay */}
-      <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full border-2 border-charcoal-ink bg-pure-white/95 px-2.5 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-wider text-charcoal-ink">
-        Illustrative Brand Visual
-      </span>
+      {slot.kind === "video" && !mediaFailed && (
+        <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-[2] inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#1A1A1A]/85 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FAF5EB] backdrop-blur-sm">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mango-yellow opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-mango-yellow" />
+          </span>
+          <Play className="h-2.5 w-2.5 fill-mango-yellow text-mango-yellow" />
+          Motion View
+        </span>
+      )}
     </div>
   );
 }

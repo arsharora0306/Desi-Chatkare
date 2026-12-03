@@ -52,28 +52,41 @@ const MASCOT_MOODS: readonly MascotMood[] = [
 
 /**
  * Section 10 — Chef Mascot Experience.
- * Interactive stage with the official 3D Chef Mascot (object-contain, zero distortion)
- * and mood buttons updating an animated speech bubble, Gurmukhi line, and pop-art badge.
+ * Seamless unboxed Mascot stage (respecting `brandData.showMascot`) with
+ * interactive mood buttons updating an animated speech bubble & Gurmukhi line.
  */
 export function MascotExperienceSection() {
   const [activeMoodId, setActiveMoodId] = useState<string>(MASCOT_MOODS[0].id);
+
+  if (!brandData.showMascot) {
+    return null;
+  }
 
   const activeMood =
     MASCOT_MOODS.find((mood) => mood.id === activeMoodId) ?? MASCOT_MOODS[0];
 
   return (
-    <section className="relative border-t-[3px] border-charcoal-ink bg-mango-yellow py-16 sm:py-24 halftone-bg">
+    <section className="relative border-t border-charcoal-ink/10 bg-gradient-to-b from-mango-yellow/80 to-mango-yellow/45 py-16 sm:py-24 halftone-bg">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="pop-card-lg grid items-center gap-10 rounded-[2rem] bg-warm-cream p-6 sm:p-10 lg:grid-cols-12">
-          {/* Left: Official Chef Mascot (strictly object-contain, never distorted/cropped) */}
-          <div className="relative mx-auto flex w-full max-w-sm items-center justify-center rounded-3xl border-[3px] border-charcoal-ink bg-pure-white p-4 shadow-[6px_6px_0px_#181412] lg:col-span-5">
+        <div className="pop-card-lg grid items-center gap-10 rounded-[2.25rem] bg-warm-cream/95 p-6 sm:p-10 lg:grid-cols-12">
+          {/* Left: Seamless Unboxed Chef Mascot (object-contain, zero distortion) */}
+          <div
+            data-mouse-tilt
+            data-mouse-shift="12"
+            data-mouse-rotate="4"
+            className="relative mx-auto flex w-full max-w-sm items-center justify-center lg:col-span-5"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-6 rounded-full bg-mango-yellow/45 blur-2xl"
+            />
             <div className="relative aspect-square w-full">
               <Image
                 src={brandData.assets.chefMascot}
                 alt={`${brandData.name} official Chef Mascot`}
                 fill
-                sizes="(max-width: 768px) 85vw, 360px"
-                className="object-contain p-2"
+                sizes="(max-width: 768px) 85vw, 380px"
+                className="object-contain drop-shadow-[0_20px_34px_rgba(23,19,17,0.18)]"
               />
             </div>
           </div>
@@ -90,8 +103,11 @@ export function MascotExperienceSection() {
               </PunjabiBadge>
             </div>
 
-            <h2 className="font-display text-3xl font-extrabold uppercase leading-none tracking-tight text-charcoal-ink sm:text-5xl">
-              TAP A MOOD, HEAR THE CHEF!
+            <h2 className="font-display text-3xl font-extrabold leading-none tracking-tight text-charcoal-ink sm:text-5xl">
+              Tap a Mood,{" "}
+              <span className="font-editorial italic text-chatkare-red">
+                Hear the Chef!
+              </span>
             </h2>
 
             {/* Mood Selector Buttons */}
@@ -110,11 +126,11 @@ export function MascotExperienceSection() {
                     aria-selected={isSelected}
                     onClick={() => setActiveMoodId(mood.id)}
                     className={[
-                      "rounded-full border-[3px] border-charcoal-ink px-4 py-2 font-display text-xs sm:text-sm font-extrabold uppercase tracking-wide transition-all cursor-pointer",
-                      "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-chatkare-red",
+                      "rounded-full border border-charcoal-ink/15 px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-tight transition-all cursor-pointer",
+                      "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-chatkare-red/40",
                       isSelected
-                        ? "bg-chatkare-red text-pure-white shadow-[4px_4px_0px_#181412] -translate-y-0.5"
-                        : "bg-pure-white text-charcoal-ink shadow-[2px_2px_0px_#181412] hover:bg-mango-yellow",
+                        ? "bg-chatkare-red text-pure-white shadow-md -translate-y-0.5"
+                        : "bg-pure-white text-charcoal-ink hover:bg-mango-yellow/40",
                     ].join(" ")}
                   >
                     {mood.buttonLabel}
@@ -132,7 +148,7 @@ export function MascotExperienceSection() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 360, damping: 26 }}
-                className="pop-card relative rounded-3xl bg-pure-white p-6"
+                className="pop-card relative rounded-[1.75rem] bg-pure-white p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <PunjabiBadge variant="yellow" tilt="left">
@@ -143,7 +159,7 @@ export function MascotExperienceSection() {
                   </span>
                 </div>
 
-                <p className="mt-4 text-base font-semibold leading-relaxed text-charcoal-ink sm:text-lg">
+                <p className="mt-4 text-base font-medium leading-relaxed text-charcoal-ink/90 sm:text-lg">
                   &ldquo;{activeMood.speechLine}&rdquo;
                 </p>
               </motion.div>

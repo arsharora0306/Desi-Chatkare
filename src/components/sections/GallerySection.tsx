@@ -30,14 +30,14 @@ const GALLERY_ITEMS: readonly GalleryBentoItem[] = [
     scrollRotate: "1.5",
   },
   {
-    slotId: "kulcha-ai",
+    slotId: "paneer-tikka-ai",
     spanClass: "md:col-span-1",
     mediaHeightClass: "h-44 w-full",
     scrollSpeed: "-20",
     scrollRotate: "-1.5",
   },
   {
-    slotId: "chole-ai",
+    slotId: "samosa-chaat-ai",
     spanClass: "md:col-span-1",
     mediaHeightClass: "h-44 w-full",
     scrollSpeed: "-14",
@@ -50,16 +50,42 @@ const GALLERY_ITEMS: readonly GalleryBentoItem[] = [
     scrollSpeed: "-22",
     scrollRotate: "-1",
   },
+  {
+    slotId: "dal-makhani-ai",
+    spanClass: "md:col-span-1",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-16",
+    scrollRotate: "1",
+  },
+  {
+    slotId: "kulcha-ai",
+    spanClass: "md:col-span-1",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-18",
+    scrollRotate: "-1.5",
+  },
+  {
+    slotId: "mango-lassi-ai",
+    spanClass: "md:col-span-1",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-14",
+    scrollRotate: "1.5",
+  },
+  {
+    slotId: "chole-ai",
+    spanClass: "md:col-span-1",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-20",
+    scrollRotate: "-1",
+  },
 ] as const;
 
 /**
- * Section 11 — Pop-Art Bento Gallery Using AI Image & Video Slots.
- * Displays `/media/*.webp` and looping `/media/*.mp4` when present,
- * with stylized fallback visuals and honest illustrative labels.
+ * Section 11 — Bento Gallery showcasing food photography & kitchen clips from `public/media/`.
  */
 export function GallerySection() {
   return (
-    <section className="relative border-t-[3px] border-charcoal-ink bg-pure-white py-16 sm:py-24 halftone-bg">
+    <section className="relative border-t border-charcoal-ink/10 bg-pure-white py-16 sm:py-24 halftone-bg">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -68,15 +94,18 @@ export function GallerySection() {
               tilt="left"
               icon={<Palette className="h-4 w-4" />}
             >
-              POP-ART FLAVOUR GALLERY
+              CHATKARE FLAVOUR GALLERY
             </PunjabiBadge>
-            <h2 className="mt-4 font-display text-3xl font-extrabold uppercase leading-none tracking-tight text-charcoal-ink sm:text-5xl">
-              COLOURFUL DESI VIBES
+            <h2 className="mt-4 font-display text-3xl font-extrabold leading-none tracking-tight text-charcoal-ink sm:text-5xl">
+              Colourful{" "}
+              <span className="font-editorial italic text-chatkare-red">
+                Desi Vibes
+              </span>
             </h2>
           </div>
 
-          <span className="inline-flex items-center gap-2 rounded-full border-[2.5px] border-charcoal-ink bg-warm-cream px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-charcoal-ink shadow-[3px_3px_0px_#181412]">
-            Illustrative Brand Visuals • Not Restaurant Photography
+          <span className="inline-flex items-center gap-2 rounded-full border border-charcoal-ink/15 bg-warm-cream px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-charcoal-ink/80 shadow-sm">
+            Desi Chatkare Feed • Full Swaad
           </span>
         </div>
 
@@ -90,11 +119,11 @@ export function GallerySection() {
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
+                transition={{ duration: 0.45, delay: index * 0.04 }}
                 data-scroll-object
                 data-scroll-speed={item.scrollSpeed}
                 data-scroll-rotate={item.scrollRotate}
-                className={`pop-card flex flex-col justify-between rounded-3xl bg-warm-cream p-5 ${item.spanClass}`}
+                className={`pop-card flex flex-col justify-between rounded-[2rem] bg-warm-cream p-5 ${item.spanClass}`}
               >
                 <AiMediaSlot
                   slotId={slot.id}
@@ -105,10 +134,10 @@ export function GallerySection() {
                   <p className="font-gurmukhi text-lg font-extrabold text-chatkare-red">
                     {slot.gurmukhi}
                   </p>
-                  <h3 className="font-display text-xl sm:text-2xl font-extrabold uppercase leading-tight text-charcoal-ink">
+                  <h3 className="font-display text-xl sm:text-2xl font-extrabold leading-tight text-charcoal-ink">
                     {slot.title}
                   </h3>
-                  <p className="mt-1.5 text-sm font-semibold text-charcoal-ink/80">
+                  <p className="mt-1.5 text-sm font-medium text-charcoal-ink/80">
                     {slot.subtitle}
                   </p>
                 </div>

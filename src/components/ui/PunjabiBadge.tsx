@@ -16,16 +16,16 @@ export interface PunjabiBadgeProps {
 }
 
 const VARIANT_CLASSES: Record<PunjabiBadgeVariant, string> = {
-  yellow: "bg-mango-yellow text-charcoal-ink",
-  red: "bg-chatkare-red text-pure-white",
-  orange: "bg-masala-orange text-pure-white",
+  yellow: "bg-mango-yellow text-[#1A1A1A]",
+  red: "bg-chatkare-red text-white",
+  orange: "bg-masala-orange text-white",
   cream: "bg-warm-cream text-charcoal-ink",
   white: "bg-pure-white text-charcoal-ink",
 };
 
 const TILT_CLASSES: Record<NonNullable<PunjabiBadgeProps["tilt"]>, string> = {
-  left: "-rotate-3",
-  right: "rotate-3",
+  left: "-rotate-2",
+  right: "rotate-2",
   none: "rotate-0",
 };
 
@@ -44,8 +44,8 @@ export function PunjabiBadge({
     <span
       className={[
         "inline-flex items-center gap-2 rounded-full px-4 py-1.5",
-        "font-gurmukhi font-extrabold text-sm sm:text-base tracking-wide",
-        "border-[2.5px] border-charcoal-ink shadow-[4px_4px_0px_#181412]",
+        "font-mono font-bold text-xs sm:text-sm tracking-tight",
+        "border-[1.5px] border-charcoal-ink shadow-[3px_3px_0px_#1A1A1A]",
         "select-none",
         VARIANT_CLASSES[variant],
         TILT_CLASSES[tilt],

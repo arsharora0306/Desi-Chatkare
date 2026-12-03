@@ -66,20 +66,20 @@ export function OrderModal({ isOpen, onClose }: OrderModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
-            className="pop-card-lg relative z-10 w-full max-w-md rounded-3xl bg-warm-cream p-6 sm:p-8 text-center"
+            className="pop-card-lg relative z-10 w-full max-w-md bg-warm-cream p-6 sm:p-8 text-center"
           >
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close order modal"
-              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border-[2.5px] border-charcoal-ink bg-pure-white text-charcoal-ink shadow-[3px_3px_0px_#181412] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango-yellow"
+              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-charcoal-ink bg-pure-white text-charcoal-ink shadow-[3px_3px_0px_#1A1A1A] transition-transform hover:-translate-x-[1px] hover:-translate-y-[1px] cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango-yellow/60"
             >
-              <X className="h-5 w-5" strokeWidth={2.75} />
+              <X className="h-5 w-5" strokeWidth={2.5} />
             </button>
 
             <div className="mx-auto mb-4 flex flex-col items-center gap-3">
-              <div className="relative h-24 w-24 overflow-hidden rounded-full border-[3px] border-charcoal-ink bg-pure-white shadow-[5px_5px_0px_#181412]">
+              <div className="relative h-24 w-24 overflow-hidden rounded-full border-[1.5px] border-charcoal-ink bg-pure-white shadow-[4px_4px_0px_#1A1A1A]">
                 <Image
                   src={brandAssets.circularLogo}
                   alt={`${brandData.name} circular logo`}
@@ -128,9 +128,20 @@ export function OrderModal({ isOpen, onClose }: OrderModalProps) {
               >
                 Order on Swiggy
               </ChatkareButton>
+
+              <ChatkareButton
+                href={brandData.links.whatsapp}
+                external
+                variant="yellow"
+                size="lg"
+                icon={<ExternalLink className="h-5 w-5" />}
+                className="w-full"
+              >
+                Order on WhatsApp
+              </ChatkareButton>
             </div>
 
-            <div className="mt-6 flex flex-col items-center gap-1.5 border-t-2 border-charcoal-ink/15 pt-4 text-xs sm:text-sm font-semibold text-charcoal-ink/75">
+            <div className="mt-6 flex flex-col items-center gap-1.5 border-t border-charcoal-ink/15 pt-4 font-mono text-xs sm:text-sm font-semibold text-charcoal-ink/80">
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-4 w-4 text-chatkare-red" />
                 Open Daily: {brandData.openingHours}

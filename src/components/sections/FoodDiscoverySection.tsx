@@ -1,28 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import { Flame, ShoppingBag } from "lucide-react";
 import { ChatkareButton } from "@/components/ui/ChatkareButton";
 import { PunjabiBadge } from "@/components/ui/PunjabiBadge";
-
-const Chatkara3DStage = dynamic(
-  () =>
-    import("@/components/three/Chatkara3DStage").then(
-      (mod) => mod.Chatkara3DStage,
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-[340px] w-full items-center justify-center rounded-2xl border-[3px] border-charcoal-ink bg-warm-cream sm:h-[380px]">
-        <span className="font-display text-sm font-extrabold uppercase tracking-wider text-charcoal-ink/70">
-          Loading 3D Platter...
-        </span>
-      </div>
-    ),
-  },
-);
+import { AiMediaSlot } from "@/components/ui/AiMediaSlot";
+import { useOrderBag } from "@/components/ui/OrderBagContext";
+import type { AiMediaSlotId } from "@/lib/aiMediaSlots";
 
 export interface FoodDiscoverySectionProps {
   onOpenOrderModal: () => void;
@@ -30,6 +15,8 @@ export interface FoodDiscoverySectionProps {
 
 interface FlavourMood {
   readonly id: string;
+  readonly slotId: AiMediaSlotId;
+  readonly dishName: string;
   readonly label: string;
   readonly gurmukhi: string;
   readonly badgeText: string;
@@ -37,12 +24,13 @@ interface FlavourMood {
   readonly description: string;
   readonly spiceLevel: number; // 1 to 5
   readonly notes: readonly string[];
-  readonly accentBg: string;
 }
 
 const FLAVOUR_MOODS: readonly FlavourMood[] = [
   {
     id: "chatpata",
+    slotId: "samosa-chaat-ai",
+    dishName: "Chatpata Samosa Chaat",
     label: "Chatpata & Tangy",
     gurmukhi: "ਚਟਪਟਾ ਸਵਾਦ",
     badgeText: "ZINGY CRUNCH!",
@@ -51,10 +39,11 @@ const FLAVOUR_MOODS: readonly FlavourMood[] = [
       "Tamarind zing, mint freshness, crispy puris, and playful chaat masala that dances on your tongue with every spoonful.",
     spiceLevel: 4,
     notes: ["Mint & Tamarind Kick", "Crispy Crunch", "Chaat Masala Magic"],
-    accentBg: "bg-mango-yellow/30",
   },
   {
     id: "tandoori",
+    slotId: "paneer-tikka-ai",
+    dishName: "Smoky Paneer Tikka",
     label: "Smoky Tandoori",
     gurmukhi: "ਤੰਦੂਰੀ ਧੂਆਂ",
     badgeText: "CHARCOAL FIRE!",
@@ -63,10 +52,11 @@ const FLAVOUR_MOODS: readonly FlavourMood[] = [
       "Marinades packed with roasted spices, smoky tandoor char, and fiery masala heat made for serious street-food lovers.",
     spiceLevel: 5,
     notes: ["Smoky Char", "Roasted Spice Rub", "Sizzling Platter"],
-    accentBg: "bg-chatkare-red/20",
   },
   {
     id: "buttery",
+    slotId: "dal-makhani-ai",
+    dishName: "Dal Makhani",
     label: "Rich & Buttery",
     gurmukhi: "ਮੱਖਣ ਮਲਾਈ",
     badgeText: "DIL KHUSH!",
@@ -75,10 +65,11 @@ const FLAVOUR_MOODS: readonly FlavourMood[] = [
       "Slow-simmered gravies finished with generous makkhan and aromatic whole spices—pure comfort that makes you say Swaad Aa Gaya!",
     spiceLevel: 3,
     notes: ["Creamy Makkhan", "Slow-Simmered", "Warm Whole Spices"],
-    accentBg: "bg-masala-orange/20",
   },
   {
     id: "thanda",
+    slotId: "mango-lassi-ai",
+    dishName: "Patiala Mango Lassi",
     label: "Thanda & Meetha",
     gurmukhi: "ਠੰਡਾ ਤੇ ਮਿੱਠਾ",
     badgeText: "COOL REFRESH!",
@@ -87,60 +78,17 @@ const FLAVOUR_MOODS: readonly FlavourMood[] = [
       "Thick, frothy lassi and chilled sweet treats to cool down the masala kick and end your feast on a joyful high note.",
     spiceLevel: 1,
     notes: ["Chilled & Frothy", "Sweet Finish", "Cardamom Kiss"],
-    accentBg: "bg-warm-cream",
   },
 ] as const;
-
-function MoodArtwork({ moodId }: { moodId: string }) {
-  switch (moodId) {
-    case "tandoori":
-      return (
-        <svg viewBox="0 0 180 180" className="h-44 w-44" aria-hidden="true">
-          <circle cx="90" cy="90" r="76" fill="#E62E2D" stroke="#181412" strokeWidth="4" />
-          <path d="M50 115 L130 65" stroke="#181412" strokeWidth="7" strokeLinecap="round" />
-          <rect x="64" y="82" width="24" height="22" rx="6" transform="rotate(-32 76 93)" fill="#FFB800" stroke="#181412" strokeWidth="3" />
-          <rect x="92" y="65" width="24" height="22" rx="6" transform="rotate(-32 104 76)" fill="#FF6B00" stroke="#181412" strokeWidth="3" />
-          <path d="M65 50 Q72 35 64 24 M92 42 Q99 28 91 18" fill="none" stroke="#FFF8EB" strokeWidth="4" strokeLinecap="round" />
-        </svg>
-      );
-    case "buttery":
-      return (
-        <svg viewBox="0 0 180 180" className="h-44 w-44" aria-hidden="true">
-          <circle cx="90" cy="90" r="76" fill="#FF6B00" stroke="#181412" strokeWidth="4" />
-          <path d="M40 96 C40 132 140 132 140 96 Z" fill="#FFF8EB" stroke="#181412" strokeWidth="4" />
-          <ellipse cx="90" cy="96" rx="50" ry="14" fill="#E62E2D" stroke="#181412" strokeWidth="4" />
-          <rect x="76" y="84" width="28" height="16" rx="4" fill="#FFB800" stroke="#181412" strokeWidth="3" />
-        </svg>
-      );
-    case "thanda":
-      return (
-        <svg viewBox="0 0 180 180" className="h-44 w-44" aria-hidden="true">
-          <circle cx="90" cy="90" r="76" fill="#FFB800" stroke="#181412" strokeWidth="4" />
-          <path d="M62 56 L118 56 L108 136 L72 136 Z" fill="#FFF8EB" stroke="#181412" strokeWidth="4" strokeLinejoin="round" />
-          <ellipse cx="90" cy="56" rx="28" ry="8" fill="#FFFFFF" stroke="#181412" strokeWidth="3" />
-          <path d="M102 52 L118 28" stroke="#E62E2D" strokeWidth="6" strokeLinecap="round" />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 180 180" className="h-44 w-44" aria-hidden="true">
-          <circle cx="90" cy="90" r="76" fill="#FFB800" stroke="#181412" strokeWidth="4" />
-          <circle cx="66" cy="98" r="24" fill="#FF6B00" stroke="#181412" strokeWidth="4" />
-          <circle cx="114" cy="98" r="24" fill="#FF6B00" stroke="#181412" strokeWidth="4" />
-          <circle cx="90" cy="68" r="26" fill="#E62E2D" stroke="#181412" strokeWidth="4" />
-          <circle cx="90" cy="68" r="10" fill="#FFF8EB" stroke="#181412" strokeWidth="3" />
-        </svg>
-      );
-  }
-}
 
 /**
  * Section 5 — Scene 3: The Craving Begins.
  * Interactive flavour-mood explorer with animated Motion craving card.
  */
 export function FoodDiscoverySection({
-  onOpenOrderModal,
+  onOpenOrderModal: _onOpenOrderModal,
 }: FoodDiscoverySectionProps) {
+  const { addItem } = useOrderBag();
   const [selectedId, setSelectedId] = useState<string>(FLAVOUR_MOODS[0].id);
 
   const activeMood =
@@ -157,8 +105,11 @@ export function FoodDiscoverySection({
             <PunjabiBadge variant="orange" tilt="left">
               CHAKH LO JI! • PICK YOUR MOOD
             </PunjabiBadge>
-            <h2 className="mt-4 font-display text-3xl font-extrabold uppercase leading-none tracking-tight text-charcoal-ink sm:text-5xl">
-              THE CRAVING BEGINS
+            <h2 className="mt-4 font-display text-3xl font-extrabold leading-none tracking-tight text-charcoal-ink sm:text-5xl">
+              The Craving{" "}
+              <span className="font-editorial italic text-chatkare-red">
+                Begins
+              </span>
             </h2>
           </div>
           <p className="max-w-md text-sm font-semibold text-charcoal-ink/75 sm:text-base">
@@ -183,11 +134,11 @@ export function FoodDiscoverySection({
                 aria-selected={isActive}
                 onClick={() => setSelectedId(mood.id)}
                 className={[
-                  "rounded-full border-[3px] border-charcoal-ink px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide transition-all cursor-pointer",
-                  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango-yellow",
+                  "rounded-full border border-charcoal-ink/15 px-5 py-2.5 font-display text-sm font-bold tracking-tight transition-all cursor-pointer",
+                  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango-yellow/60",
                   isActive
-                    ? "bg-chatkare-red text-pure-white shadow-[5px_5px_0px_#181412] -translate-y-0.5"
-                    : "bg-warm-cream text-charcoal-ink shadow-[3px_3px_0px_#181412] hover:bg-mango-yellow",
+                    ? "bg-chatkare-red text-pure-white shadow-[0_10px_24px_-10px_rgba(230,46,45,0.6)] -translate-y-0.5"
+                    : "bg-warm-cream text-charcoal-ink hover:bg-mango-yellow/35",
                 ].join(" ")}
               >
                 {mood.label}
@@ -206,13 +157,14 @@ export function FoodDiscoverySection({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="pop-card-lg grid items-center gap-8 rounded-3xl bg-warm-cream p-6 sm:p-10 lg:grid-cols-12"
+              className="pop-card-lg grid items-center gap-8 rounded-[2rem] bg-warm-cream p-6 sm:p-10 lg:grid-cols-12"
             >
-              {/* Stylized Pop-Art Food Graphic */}
-              <div
-                className={`flex items-center justify-center rounded-2xl border-[3px] border-charcoal-ink p-6 lg:col-span-5 ${activeMood.accentBg}`}
-              >
-                <MoodArtwork moodId={activeMood.id} />
+              {/* Real Food Photo */}
+              <div className="lg:col-span-5">
+                <AiMediaSlot
+                  slotId={activeMood.slotId}
+                  className="h-64 sm:h-72 w-full"
+                />
               </div>
 
               {/* Flavour Details */}
@@ -272,7 +224,13 @@ export function FoodDiscoverySection({
                   <ChatkareButton
                     variant="red"
                     size="lg"
-                    onClick={onOpenOrderModal}
+                    onClick={() =>
+                      addItem({
+                        id: activeMood.id,
+                        name: activeMood.dishName,
+                        gurmukhi: activeMood.gurmukhi,
+                      })
+                    }
                     icon={<ShoppingBag className="h-5 w-5" />}
                   >
                     Order This Craving
@@ -281,30 +239,6 @@ export function FoodDiscoverySection({
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
-
-        {/* Interactive 3D Food Showcase */}
-        <div
-          data-scroll-object
-          data-scroll-speed="-16"
-          data-scroll-scale="1.01"
-          className="mt-10 pop-card-lg rounded-3xl bg-pure-white p-5 sm:p-8"
-        >
-          <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <div>
-              <h3 className="font-display text-2xl font-extrabold uppercase text-charcoal-ink sm:text-3xl">
-                Interactive 3D Chatkara Platter
-              </h3>
-              <p className="text-sm font-semibold text-charcoal-ink/75">
-                Spin the platter to inspect our stylized Golgappa puris, Mint
-                &amp; Tamarind chutneys, and floating chillies.
-              </p>
-            </div>
-            <PunjabiBadge variant="yellow" tilt="right">
-              3D STREET-FOOD STAGE
-            </PunjabiBadge>
-          </div>
-          <Chatkara3DStage />
         </div>
       </div>
     </section>

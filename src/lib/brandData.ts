@@ -2,6 +2,8 @@ export interface BrandLinks {
   readonly zomato: string;
   readonly swiggy: string;
   readonly instagram: string;
+  readonly whatsapp: string;
+  readonly maps: string;
 }
 
 export interface BrandAssets {
@@ -12,6 +14,7 @@ export interface BrandAssets {
 
 export interface BrandData {
   readonly name: string;
+  readonly showMascot: boolean;
   readonly taglines: readonly string[];
   readonly address: string;
   readonly phone: string;
@@ -33,6 +36,7 @@ export const brandAssets: BrandAssets = {
 
 export const brandData: BrandData = {
   name: "DESI CHATKARE",
+  showMascot: false,
   taglines: [
     "FULL DESI.",
     "FULL CHATKARA.",
@@ -53,6 +57,9 @@ export const brandData: BrandData = {
     swiggy:
       "https://www.swiggy.com/city/chandigarh/desi-chatkare-jandpur-road-sector33-45-rest452774?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder",
     instagram: "https://www.instagram.com/desi.chatkare/?hl=en",
+    whatsapp:
+      "https://wa.me/917009281249?text=Oye%20Hoye!%20I%20would%20like%20to%20order%20from%20Desi%20Chatkare.",
+    maps: "https://www.google.com/maps/search/?api=1&query=Shop+No.+13%2C+Jhungian+Rd%2C+Janta+Nagar%2C+Kharar%2C+Punjab+140301%2C+India",
   },
   assets: brandAssets,
 } as const;

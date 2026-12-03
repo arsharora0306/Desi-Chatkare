@@ -227,15 +227,15 @@ export function Chatkara3DStage() {
   return (
     <div
       ref={wrapperRef}
-      className="relative h-[340px] w-full overflow-hidden rounded-2xl border-[3px] border-charcoal-ink bg-gradient-to-b from-warm-cream to-mango-yellow/35 sm:h-[380px]"
+      className="relative h-[340px] w-full overflow-hidden rounded-[1.75rem] border border-charcoal-ink/10 bg-gradient-to-b from-warm-cream to-mango-yellow/30 sm:h-[380px]"
     >
       {/* Top Overlay Badges */}
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-2">
-        <span className="rounded-full border-2 border-charcoal-ink bg-mango-yellow px-3 py-1 font-display text-[11px] font-extrabold uppercase tracking-wider text-charcoal-ink shadow-[3px_3px_0px_#181412]">
+        <span className="rounded-full border border-charcoal-ink/15 bg-mango-yellow px-3 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-charcoal-ink shadow-sm">
           DRAG TO SPIN 3D PLATTER
         </span>
-        <span className="rounded-full border-2 border-charcoal-ink bg-pure-white px-3 py-1 font-display text-[11px] font-extrabold uppercase tracking-wider text-charcoal-ink shadow-[3px_3px_0px_#181412]">
-          Illustrative 3D Brand Art
+        <span className="rounded-full border border-charcoal-ink/15 bg-pure-white/95 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-charcoal-ink shadow-sm">
+          3D Street-Food Platter
         </span>
       </div>
 

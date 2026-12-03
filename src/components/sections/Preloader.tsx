@@ -39,7 +39,7 @@ export function Preloader() {
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-mango-yellow px-6 text-center halftone-bg"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-b from-mango-yellow via-[#f8ca57] to-warm-cream px-6 text-center halftone-bg"
           role="status"
           aria-live="polite"
           aria-label="Loading Desi Chatkare"
@@ -47,7 +47,7 @@ export function Preloader() {
           <button
             type="button"
             onClick={() => setIsVisible(false)}
-            className="absolute right-5 top-5 rounded-full border-[2.5px] border-charcoal-ink bg-warm-cream px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-charcoal-ink shadow-[3px_3px_0px_#181412] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pure-white"
+            className="absolute right-5 top-5 rounded-full border border-charcoal-ink/15 bg-warm-cream/90 px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-charcoal-ink shadow-sm transition-transform hover:-translate-y-0.5 active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pure-white"
           >
             Skip
           </button>
@@ -63,7 +63,7 @@ export function Preloader() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-full border-[4px] border-charcoal-ink bg-pure-white shadow-[8px_8px_0px_#181412]"
+            className="relative h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-full border border-charcoal-ink/15 bg-pure-white shadow-[0_20px_48px_-14px_rgba(23,19,17,0.28)]"
           >
             <Image
               src={brandData.assets.circularLogo}
@@ -88,7 +88,7 @@ export function Preloader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.35, duration: 0.35 }}
-            className="mt-2 rounded-full border-2 border-charcoal-ink bg-chatkare-red px-4 py-1 font-display text-xs font-extrabold uppercase tracking-widest text-pure-white shadow-[3px_3px_0px_#181412]"
+            className="mt-2 rounded-full bg-chatkare-red px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-pure-white shadow-sm"
           >
             FULL DESI • FULL CHATKARA
           </motion.span>
