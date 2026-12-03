@@ -56,10 +56,8 @@ export const metadata: Metadata = {
     "Pure Veg Punjabi food",
   ],
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/brand/logo-circular.png", type: "image/png" },
-    ],
+    icon: [{ url: "/brand/logo-circular.png", type: "image/png" }],
+    shortcut: "/brand/logo-circular.png",
     apple: "/brand/logo-circular.png",
   },
   openGraph: {
