@@ -1,10 +1,28 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import { Flame, ShoppingBag } from "lucide-react";
 import { ChatkareButton } from "@/components/ui/ChatkareButton";
 import { PunjabiBadge } from "@/components/ui/PunjabiBadge";
+
+const Chatkara3DStage = dynamic(
+  () =>
+    import("@/components/three/Chatkara3DStage").then(
+      (mod) => mod.Chatkara3DStage,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[340px] w-full items-center justify-center rounded-2xl border-[3px] border-charcoal-ink bg-warm-cream sm:h-[380px]">
+        <span className="font-display text-sm font-extrabold uppercase tracking-wider text-charcoal-ink/70">
+          Loading 3D Platter...
+        </span>
+      </div>
+    ),
+  },
+);
 
 export interface FoodDiscoverySectionProps {
   onOpenOrderModal: () => void;
@@ -263,6 +281,25 @@ export function FoodDiscoverySection({
               </div>
             </motion.div>
           </AnimatePresence>
+        </div>
+
+        {/* Interactive 3D Food Showcase */}
+        <div className="mt-10 pop-card-lg rounded-3xl bg-pure-white p-5 sm:p-8">
+          <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <h3 className="font-display text-2xl font-extrabold uppercase text-charcoal-ink sm:text-3xl">
+                Interactive 3D Chatkara Platter
+              </h3>
+              <p className="text-sm font-semibold text-charcoal-ink/75">
+                Spin the platter to inspect our stylized Golgappa puris, Mint
+                &amp; Tamarind chutneys, and floating chillies.
+              </p>
+            </div>
+            <PunjabiBadge variant="yellow" tilt="right">
+              3D STREET-FOOD STAGE
+            </PunjabiBadge>
+          </div>
+          <Chatkara3DStage />
         </div>
       </div>
     </section>
