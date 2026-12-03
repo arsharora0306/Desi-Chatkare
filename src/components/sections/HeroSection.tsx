@@ -27,6 +27,9 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
         viewBox="0 0 120 120"
         data-gsap="parallax"
         data-gsap-speed="-24"
+        data-scroll-object
+        data-scroll-speed="-28"
+        data-scroll-rotate="24"
         className="pointer-events-none absolute -left-8 top-10 h-28 w-28 text-chatkare-red/25 sm:h-36 sm:w-36"
       >
         <path
@@ -41,6 +44,9 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
         viewBox="0 0 120 120"
         data-gsap="parallax"
         data-gsap-speed="-18"
+        data-scroll-object
+        data-scroll-speed="-20"
+        data-scroll-rotate="-18"
         className="pointer-events-none absolute -right-6 bottom-12 h-24 w-24 text-masala-orange/30 sm:h-32 sm:w-32"
       >
         <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" strokeWidth="8" strokeDasharray="14 10" />
@@ -117,6 +123,9 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
           {/* Offset Pop-Art Backdrop Layer */}
           <div
             aria-hidden="true"
+            data-scroll-object
+            data-scroll-speed="-14"
+            data-scroll-rotate="4"
             className="absolute inset-0 translate-x-3 translate-y-3 rotate-2 rounded-[2rem] border-[3px] border-charcoal-ink bg-chatkare-red"
           />
 
@@ -137,6 +146,9 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
             <div
               data-gsap="parallax"
               data-gsap-speed="-14"
+              data-scroll-object
+              data-scroll-speed="-18"
+              data-scroll-rotate="-5"
               className="pointer-events-none absolute -left-4 -top-4 sm:-left-6"
             >
               <PunjabiBadge variant="yellow" tilt="left">
@@ -147,6 +159,9 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
             <div
               data-gsap="parallax"
               data-gsap-speed="-10"
+              data-scroll-object
+              data-scroll-speed="-12"
+              data-scroll-rotate="5"
               className="pointer-events-none absolute -bottom-4 -right-3 sm:-right-5"
             >
               <PunjabiBadge variant="orange" tilt="right">

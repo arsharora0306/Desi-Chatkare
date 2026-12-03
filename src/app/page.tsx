@@ -7,6 +7,7 @@ import {
   animateParallaxElements,
   animateSectionReveals,
 } from "@/animations/gsapChoreography";
+import { animateScrollObjects2030 } from "@/animations/scrollObjects2030";
 import { Preloader } from "@/components/sections/Preloader";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -33,11 +34,13 @@ export default function HomePage() {
       const cleanupHero = animateHeroEntrance(mainRef);
       const cleanupReveals = animateSectionReveals(mainRef);
       const cleanupParallax = animateParallaxElements(mainRef);
+      const cleanupScrollObjects = animateScrollObjects2030(mainRef);
 
       return () => {
         cleanupHero();
         cleanupReveals();
         cleanupParallax();
+        cleanupScrollObjects();
       };
     },
     { scope: mainRef },

@@ -3,52 +3,59 @@
 import { motion } from "motion/react";
 import { Palette } from "lucide-react";
 import { PunjabiBadge } from "@/components/ui/PunjabiBadge";
-import { FoodArtVisual } from "@/components/ui/FoodArtVisual";
-import { foodArtManifest, type FoodArtSlug } from "@/lib/foodArtAssets";
+import { AiMediaSlot } from "@/components/ui/AiMediaSlot";
+import { aiMediaSlots, type AiMediaSlotId } from "@/lib/aiMediaSlots";
 
-interface GalleryCardConfig {
-  readonly slug: FoodArtSlug;
+interface GalleryBentoItem {
+  readonly slotId: AiMediaSlotId;
   readonly spanClass: string;
-  readonly bgClass: string;
-  readonly visualClass: string;
+  readonly mediaHeightClass: string;
+  readonly scrollSpeed: string;
+  readonly scrollRotate: string;
 }
 
-const GALLERY_CARDS: readonly GalleryCardConfig[] = [
+const GALLERY_ITEMS: readonly GalleryBentoItem[] = [
   {
-    slug: "golgappe",
+    slotId: "golgappe-ai",
     spanClass: "md:col-span-2 md:row-span-2",
-    bgClass: "bg-mango-yellow/35",
-    visualClass: "h-48 w-full sm:h-60",
+    mediaHeightClass: "h-64 sm:h-80 w-full",
+    scrollSpeed: "-18",
+    scrollRotate: "-1",
   },
   {
-    slug: "amritsari-kulcha",
+    slotId: "chatkara-reel-1",
     spanClass: "md:col-span-1",
-    bgClass: "bg-chatkare-red/15",
-    visualClass: "h-28 w-full",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-12",
+    scrollRotate: "1.5",
   },
   {
-    slug: "paneer-tikka",
+    slotId: "kulcha-ai",
     spanClass: "md:col-span-1",
-    bgClass: "bg-masala-orange/20",
-    visualClass: "h-28 w-full",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-20",
+    scrollRotate: "-1.5",
   },
   {
-    slug: "chole-bhature",
+    slotId: "chole-ai",
     spanClass: "md:col-span-1",
-    bgClass: "bg-warm-cream",
-    visualClass: "h-28 w-full",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-14",
+    scrollRotate: "1",
   },
   {
-    slug: "mango-lassi",
+    slotId: "chatkara-reel-2",
     spanClass: "md:col-span-1",
-    bgClass: "bg-mango-yellow/25",
-    visualClass: "h-28 w-full",
+    mediaHeightClass: "h-44 w-full",
+    scrollSpeed: "-22",
+    scrollRotate: "-1",
   },
 ] as const;
 
 /**
- * Section 11 — Pop-Art Bento Gallery Using Visual Asset Manifest.
- * Clearly labeled as illustrative brand visuals (not real restaurant photography).
+ * Section 11 — Pop-Art Bento Gallery Using AI Image & Video Slots.
+ * Displays `/media/*.webp` and looping `/media/*.mp4` when present,
+ * with stylized fallback visuals and honest illustrative labels.
  */
 export function GallerySection() {
   return (
@@ -75,40 +82,34 @@ export function GallerySection() {
 
         {/* Bento Grid */}
         <div className="mt-10 grid gap-5 md:grid-cols-4">
-          {GALLERY_CARDS.map((card, index) => {
-            const asset = foodArtManifest[card.slug];
+          {GALLERY_ITEMS.map((item, index) => {
+            const slot = aiMediaSlots[item.slotId];
             return (
               <motion.article
-                key={asset.slug}
+                key={slot.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className={`pop-card flex flex-col justify-between rounded-3xl p-6 ${card.bgClass} ${card.spanClass}`}
+                data-scroll-object
+                data-scroll-speed={item.scrollSpeed}
+                data-scroll-rotate={item.scrollRotate}
+                className={`pop-card flex flex-col justify-between rounded-3xl bg-warm-cream p-5 ${item.spanClass}`}
               >
-                <div className="flex items-center justify-between gap-2 pb-2">
-                  <span className="rounded-full border-2 border-charcoal-ink bg-pure-white px-2.5 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-wider text-charcoal-ink">
-                    Illustrative Brand Visual
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-center py-2">
-                  <FoodArtVisual
-                    slug={asset.slug}
-                    className={card.visualClass}
-                    sizes="(max-width: 768px) 100vw, 400px"
-                  />
-                </div>
+                <AiMediaSlot
+                  slotId={slot.id}
+                  className={item.mediaHeightClass}
+                />
 
                 <div className="mt-4">
                   <p className="font-gurmukhi text-lg font-extrabold text-chatkare-red">
-                    {asset.gurmukhi}
+                    {slot.gurmukhi}
                   </p>
                   <h3 className="font-display text-xl sm:text-2xl font-extrabold uppercase leading-tight text-charcoal-ink">
-                    {asset.title}
+                    {slot.title}
                   </h3>
                   <p className="mt-1.5 text-sm font-semibold text-charcoal-ink/80">
-                    {asset.caption}
+                    {slot.subtitle}
                   </p>
                 </div>
               </motion.article>

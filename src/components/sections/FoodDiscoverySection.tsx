@@ -284,7 +284,12 @@ export function FoodDiscoverySection({
         </div>
 
         {/* Interactive 3D Food Showcase */}
-        <div className="mt-10 pop-card-lg rounded-3xl bg-pure-white p-5 sm:p-8">
+        <div
+          data-scroll-object
+          data-scroll-speed="-16"
+          data-scroll-scale="1.01"
+          className="mt-10 pop-card-lg rounded-3xl bg-pure-white p-5 sm:p-8"
+        >
           <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-2xl font-extrabold uppercase text-charcoal-ink sm:text-3xl">

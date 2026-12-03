@@ -21,9 +21,19 @@ function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
 import { brandData } from "@/lib/brandData";
 import { ChatkareButton } from "@/components/ui/ChatkareButton";
 import { PunjabiBadge } from "@/components/ui/PunjabiBadge";
+import { AiMediaSlot } from "@/components/ui/AiMediaSlot";
+import type { AiMediaSlotId } from "@/lib/aiMediaSlots";
 
-const INSTA_FRAMES = [
+const INSTA_FRAMES: readonly {
+  readonly slotId: AiMediaSlotId;
+  readonly phrase: string;
+  readonly gurmukhi: string;
+  readonly caption: string;
+  readonly bg: string;
+  readonly rotate: string;
+}[] = [
   {
+    slotId: "chatkara-reel-1",
     phrase: "KI GAL AA?",
     gurmukhi: "ਕੀ ਗੱਲ ਆ?",
     caption: "Street-food energy straight from Kharar",
@@ -31,6 +41,7 @@ const INSTA_FRAMES = [
     rotate: "-rotate-2",
   },
   {
+    slotId: "golgappe-ai",
     phrase: "OYE HOYE!",
     gurmukhi: "ਓਏ ਹੋਏ!",
     caption: "Fresh chaat, sizzlers & daily chatkara vibes",
@@ -38,6 +49,7 @@ const INSTA_FRAMES = [
     rotate: "rotate-2",
   },
   {
+    slotId: "chatkara-reel-2",
     phrase: "CHAKH LO JI!",
     gurmukhi: "ਚੱਖ ਲਓ ਜੀ!",
     caption: "Tag @desi.chatkare on your foodie reels",
@@ -88,9 +100,12 @@ export function InstagramSection() {
 
           {/* Playful Pop-Art Polaroid Frames */}
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {INSTA_FRAMES.map((frame) => (
+            {INSTA_FRAMES.map((frame, index) => (
               <div
                 key={frame.phrase}
+                data-scroll-object
+                data-scroll-speed={index % 2 === 0 ? "-14" : "-22"}
+                data-scroll-rotate={index % 2 === 0 ? "2" : "-2"}
                 className={`pop-card flex flex-col justify-between rounded-3xl p-6 transition-transform hover:rotate-0 ${frame.bg} ${frame.rotate}`}
               >
                 <div className="flex items-center justify-between">
@@ -100,11 +115,15 @@ export function InstagramSection() {
                   <InstagramIcon className="h-5 w-5" />
                 </div>
 
-                <div className="my-6">
-                  <p className="font-gurmukhi text-2xl font-extrabold">
+                <div className="my-4">
+                  <AiMediaSlot slotId={frame.slotId} className="h-44 w-full" />
+                </div>
+
+                <div className="mb-3">
+                  <p className="font-gurmukhi text-xl font-extrabold">
                     {frame.gurmukhi}
                   </p>
-                  <p className="mt-1 font-display text-3xl font-extrabold uppercase leading-none">
+                  <p className="mt-0.5 font-display text-2xl font-extrabold uppercase leading-none">
                     {frame.phrase}
                   </p>
                 </div>

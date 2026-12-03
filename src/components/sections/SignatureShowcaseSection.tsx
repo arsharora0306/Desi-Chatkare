@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { Flame, ShoppingBag, Sparkles } from "lucide-react";
 import { ChatkareButton } from "@/components/ui/ChatkareButton";
 import { PunjabiBadge } from "@/components/ui/PunjabiBadge";
+import { AiMediaSlot } from "@/components/ui/AiMediaSlot";
 import { FoodArtVisual } from "@/components/ui/FoodArtVisual";
 import { foodArtManifest, type FoodArtSlug } from "@/lib/foodArtAssets";
 
@@ -95,6 +96,9 @@ export function SignatureShowcaseSection({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5 }}
+            data-scroll-object
+            data-scroll-speed="-18"
+            data-scroll-rotate="-1.5"
             className="pop-card-lg rounded-3xl bg-warm-cream p-6 sm:p-8 lg:col-span-5"
           >
             <div className="flex items-center justify-between gap-2">
@@ -107,12 +111,8 @@ export function SignatureShowcaseSection({
               </span>
             </div>
 
-            <div className="my-5 flex items-center justify-center rounded-2xl border-[3px] border-charcoal-ink bg-mango-yellow/35 p-6">
-              <FoodArtVisual
-                slug={featuredAsset.slug}
-                className="h-32 w-full"
-                sizes="(max-width: 768px) 90vw, 360px"
-              />
+            <div className="my-5">
+              <AiMediaSlot slotId="feast-ai" className="h-44 w-full" />
             </div>
 
             <h3 className="font-display text-2xl font-extrabold uppercase text-charcoal-ink">
