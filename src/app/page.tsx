@@ -11,6 +11,11 @@ import { SignatureShowcaseSection } from "@/components/sections/SignatureShowcas
 import { BrandIntroSection } from "@/components/sections/BrandIntroSection";
 import { OwnersSection } from "@/components/sections/OwnersSection";
 import { MascotExperienceSection } from "@/components/sections/MascotExperienceSection";
+import { GallerySection } from "@/components/sections/GallerySection";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
+import { InstagramSection } from "@/components/sections/InstagramSection";
+import { LocationContactSection } from "@/components/sections/LocationContactSection";
+import { FooterSection } from "@/components/sections/FooterSection";
 import { OrderModal } from "@/components/ui/OrderModal";
 
 export default function HomePage() {
@@ -21,7 +26,10 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-warm-cream text-charcoal-ink">
+      {/* Section 1: Animated Brand Intro */}
       <Preloader />
+
+      {/* Section 2: Floating Navigation Bar */}
       <Navbar onOpenOrderModal={openOrderModal} />
 
       <main>
@@ -37,17 +45,15 @@ export default function HomePage() {
         <OwnersSection />
         <MascotExperienceSection />
 
-        {/* Anchor Target for Wave 3 */}
-        <section
-          id="visit"
-          aria-label="Visit Us coming in Wave 3"
-          className="border-t-[3px] border-charcoal-ink bg-warm-cream py-12 text-center"
-        >
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-charcoal-ink/50">
-            Visit Us &amp; Footer — Coming in Wave 3
-          </p>
-        </section>
+        {/* Wave 3: Sections 11–14 */}
+        <GallerySection />
+        <ReviewsSection />
+        <InstagramSection />
+        <LocationContactSection />
       </main>
+
+      {/* Section 15: Grand Finale Footer */}
+      <FooterSection onOpenOrderModal={openOrderModal} />
 
       <OrderModal isOpen={isOrderOpen} onClose={closeOrderModal} />
     </div>
