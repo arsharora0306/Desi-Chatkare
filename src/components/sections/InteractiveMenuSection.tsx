@@ -178,7 +178,7 @@ export function InteractiveMenuSection() {
   return (
     <section
       id="menu"
-      className="relative border-t-[3px] border-charcoal-ink bg-warm-cream py-16 sm:py-24 halftone-bg"
+      className="scroll-mt-28 relative border-t-[3px] border-charcoal-ink bg-warm-cream py-16 sm:py-24 halftone-bg"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">

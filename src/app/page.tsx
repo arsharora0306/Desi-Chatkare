@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import {
+  animateHeroEntrance,
+  animateParallaxElements,
+  animateSectionReveals,
+} from "@/animations/gsapChoreography";
 import { Preloader } from "@/components/sections/Preloader";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -20,6 +26,22 @@ import { OrderModal } from "@/components/ui/OrderModal";
 
 export default function HomePage() {
   const [isOrderOpen, setIsOrderOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const cleanupHero = animateHeroEntrance(mainRef);
+      const cleanupReveals = animateSectionReveals(mainRef);
+      const cleanupParallax = animateParallaxElements(mainRef);
+
+      return () => {
+        cleanupHero();
+        cleanupReveals();
+        cleanupParallax();
+      };
+    },
+    { scope: mainRef },
+  );
 
   const openOrderModal = () => setIsOrderOpen(true);
   const closeOrderModal = () => setIsOrderOpen(false);
@@ -32,7 +54,7 @@ export default function HomePage() {
       {/* Section 2: Floating Navigation Bar */}
       <Navbar onOpenOrderModal={openOrderModal} />
 
-      <main>
+      <main ref={mainRef}>
         {/* Wave 1: Sections 3–5 */}
         <HeroSection onOpenOrderModal={openOrderModal} />
         <StorySection />

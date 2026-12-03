@@ -25,6 +25,8 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
       <svg
         aria-hidden="true"
         viewBox="0 0 120 120"
+        data-gsap="parallax"
+        data-gsap-speed="-24"
         className="pointer-events-none absolute -left-8 top-10 h-28 w-28 text-chatkare-red/25 sm:h-36 sm:w-36"
       >
         <path
@@ -37,6 +39,8 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
       <svg
         aria-hidden="true"
         viewBox="0 0 120 120"
+        data-gsap="parallax"
+        data-gsap-speed="-18"
         className="pointer-events-none absolute -right-6 bottom-12 h-24 w-24 text-masala-orange/30 sm:h-32 sm:w-32"
       >
         <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" strokeWidth="8" strokeDasharray="14 10" />
@@ -130,13 +134,21 @@ export function HeroSection({ onOpenOrderModal }: HeroSectionProps) {
             </div>
 
             {/* Floating Catchphrase Badges */}
-            <div className="pointer-events-none absolute -left-4 -top-4 sm:-left-6">
+            <div
+              data-gsap="parallax"
+              data-gsap-speed="-14"
+              className="pointer-events-none absolute -left-4 -top-4 sm:-left-6"
+            >
               <PunjabiBadge variant="yellow" tilt="left">
                 CHAKH LO JI!
               </PunjabiBadge>
             </div>
 
-            <div className="pointer-events-none absolute -bottom-4 -right-3 sm:-right-5">
+            <div
+              data-gsap="parallax"
+              data-gsap-speed="-10"
+              className="pointer-events-none absolute -bottom-4 -right-3 sm:-right-5"
+            >
               <PunjabiBadge variant="orange" tilt="right">
                 SWAAD AA GAYA!
               </PunjabiBadge>

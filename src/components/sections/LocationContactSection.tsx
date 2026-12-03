@@ -31,7 +31,7 @@ export function LocationContactSection() {
   return (
     <section
       id="visit"
-      className="relative border-t-[3px] border-charcoal-ink bg-warm-cream py-16 sm:py-24"
+      className="scroll-mt-28 relative border-t-[3px] border-charcoal-ink bg-warm-cream py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="mb-10">

@@ -25,7 +25,7 @@ export function OwnersSection() {
   return (
     <section
       id="founders"
-      className="relative border-t-[3px] border-charcoal-ink bg-pure-white py-16 sm:py-24 halftone-bg"
+      className="scroll-mt-28 relative border-t-[3px] border-charcoal-ink bg-pure-white py-16 sm:py-24 halftone-bg"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
