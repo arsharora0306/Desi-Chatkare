@@ -97,7 +97,7 @@ export function FoodDiscoverySection({
   return (
     <section
       id="cravings"
-      className="relative bg-pure-white py-16 sm:py-24 halftone-bg"
+      className="scroll-mt-28 relative bg-pure-white py-16 sm:py-24 halftone-bg"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">

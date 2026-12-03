@@ -122,7 +122,7 @@ export function StorySection() {
   ];
 
   return (
-    <section id="story" className="relative bg-warm-cream py-6">
+    <section id="story" className="scroll-mt-28 relative bg-warm-cream py-6">
       {/* Top Velocity Marquee Ribbon (Chatkare Red) */}
       <div className="overflow-hidden border-y-[1.5px] border-charcoal-ink bg-chatkare-red py-3 text-white">
         <VelocityMarquee

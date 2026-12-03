@@ -13,11 +13,11 @@ export interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: "Story", href: "#story" },
-  { label: "Cravings", href: "#cravings" },
   { label: "Menu", href: "#menu" },
-  { label: "Founders", href: "#founders" },
+  { label: "Cravings", href: "#cravings" },
   { label: "Visit Us", href: "#visit" },
+  { label: "Story", href: "#story" },
+  { label: "Founders", href: "#founders" },
 ] as const;
 
 /**

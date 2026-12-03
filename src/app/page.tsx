@@ -56,25 +56,31 @@ export default function HomePage() {
       <Navbar onOpenOrderModal={openOrderModal} />
 
       <main ref={mainRef} className="overflow-x-hidden">
-        {/* Wave 1: Sections 3–5 */}
+        {/* 1. Landing / Hero */}
         <HeroSection onOpenOrderModal={openOrderModal} />
-        <StorySection />
+
+        {/* 2. Menu (#menu) */}
+        <InteractiveMenuSection />
+        <SignatureShowcaseSection onOpenOrderModal={openOrderModal} />
+
+        {/* 3. Cravings (#cravings) & Build Your Own Chaat Lab */}
         <FoodDiscoverySection onOpenOrderModal={openOrderModal} />
         <ChaatLabSection />
         <ScrollCurvedRibbon />
 
-        {/* Wave 2: Sections 6–10 */}
-        <InteractiveMenuSection />
-        <SignatureShowcaseSection onOpenOrderModal={openOrderModal} />
-        <BrandIntroSection />
-        <OwnersSection />
-        <MascotExperienceSection />
-
-        {/* Wave 3: Sections 11–14 */}
+        {/* 4. Visit Us (#visit) & Community Showcase */}
+        <LocationContactSection />
         <GallerySection />
         <ReviewsSection />
         <InstagramSection />
-        <LocationContactSection />
+
+        {/* 5. Story (#story) */}
+        <StorySection />
+        <BrandIntroSection />
+
+        {/* 6. Founders (#founders) — right above Footer */}
+        <OwnersSection />
+        <MascotExperienceSection />
       </main>
 
       {/* Section 15: Grand Finale Footer */}
