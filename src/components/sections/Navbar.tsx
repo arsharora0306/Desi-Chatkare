@@ -51,13 +51,13 @@ export function Navbar({ onOpenOrderModal }: NavbarProps) {
               priority
             />
           </div>
-          <div className="relative h-8 w-28 sm:h-9 sm:w-36 shrink-0">
+          <div className="relative h-10 w-36 sm:h-11 sm:w-44 shrink-0 rounded-xl bg-pure-white/80 px-2 py-0.5 border border-charcoal-ink/15">
             <Image
               src={brandData.assets.wordmark}
               alt={brandData.name}
               fill
-              sizes="144px"
-              className="object-contain object-left"
+              sizes="(max-width: 640px) 144px, 176px"
+              className="object-contain object-center p-0.5"
               priority
             />
           </div>
