@@ -6,6 +6,7 @@ import {
   Noto_Sans_Gurmukhi,
 } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 
 const syne = Syne({
   variable: "--font-display",
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${syne.variable} ${plusJakartaSans.variable} ${balooPaaji2.variable} ${notoSansGurmukhi.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-warm-cream text-charcoal-ink font-sans">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
