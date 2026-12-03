@@ -4,45 +4,47 @@ import { motion } from "motion/react";
 import { Flame, ShoppingBag, Sparkles } from "lucide-react";
 import { ChatkareButton } from "@/components/ui/ChatkareButton";
 import { PunjabiBadge } from "@/components/ui/PunjabiBadge";
+import { FoodArtVisual } from "@/components/ui/FoodArtVisual";
+import { foodArtManifest, type FoodArtSlug } from "@/lib/foodArtAssets";
 
 export interface SignatureShowcaseSectionProps {
   onOpenOrderModal: () => void;
 }
 
-const SIGNATURE_ROW = [
+interface SignatureCardConfig {
+  readonly slug: FoodArtSlug;
+  readonly badge: string;
+  readonly bgClass: string;
+}
+
+const SIGNATURE_ROW: readonly SignatureCardConfig[] = [
   {
-    title: "Tandoori Chaap Platter",
-    gurmukhi: "ਤੰਦੂਰੀ ਚਾਪ",
-    description:
-      "Char-roasted soya chaap tossed in butter, lemon, and secret chatkara masala.",
+    slug: "paneer-tikka",
     badge: "Smoky Favourite",
     bgClass: "bg-pure-white",
   },
   {
-    title: "Special Chaat Platter",
-    gurmukhi: "ਸਪੈਸ਼ਲ ਚਾਟ",
-    description:
-      "A joyful explosion of crispy papdi, tangy chutneys, pomegranate & sev.",
+    slug: "chole-bhature",
     badge: "Crowd Puller",
     bgClass: "bg-warm-cream",
   },
   {
-    title: "Punjabi Kulcha Combo",
-    gurmukhi: "ਕੁਲਚਾ ਸਵਾਦ",
-    description:
-      "Crisp, flaky tandoori kulcha served piping hot with spiced chole & mint chutney.",
-    badge: "All-Day Hit",
+    slug: "dal-makhani",
+    badge: "Velvet Classic",
     bgClass: "bg-pure-white",
   },
 ] as const;
 
 /**
  * Section 7 — Signature Food Showcase.
- * Asymmetric split + 3-card row on Masala Orange & Mango Yellow stage.
+ * Asymmetric split + 3-card row on Masala Orange & Mango Yellow stage
+ * using the visual asset manifest with graceful SVG fallback.
  */
 export function SignatureShowcaseSection({
   onOpenOrderModal,
 }: SignatureShowcaseSectionProps) {
+  const featuredAsset = foodArtManifest["amritsari-kulcha"];
+
   return (
     <section className="relative border-t-[3px] border-charcoal-ink bg-gradient-to-br from-masala-orange via-[#ff831c] to-mango-yellow py-16 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -97,68 +99,86 @@ export function SignatureShowcaseSection({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-gurmukhi text-xl font-extrabold text-chatkare-red">
-                ਚੱਖ ਲਓ ਜੀ!
+                {featuredAsset.gurmukhi}
               </span>
-              <Sparkles className="h-6 w-6 text-masala-orange" />
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-charcoal-ink bg-pure-white px-2.5 py-0.5 font-display text-[10px] font-extrabold uppercase text-charcoal-ink">
+                <Sparkles className="h-3 w-3 text-masala-orange" />
+                Illustrative Brand Visual
+              </span>
             </div>
 
             <div className="my-5 flex items-center justify-center rounded-2xl border-[3px] border-charcoal-ink bg-mango-yellow/35 p-6">
-              <svg viewBox="0 0 180 120" className="h-32 w-full" aria-hidden="true">
-                <ellipse cx="90" cy="72" rx="74" ry="34" fill="#FFF8EB" stroke="#181412" strokeWidth="4" />
-                <circle cx="62" cy="64" r="18" fill="#E62E2D" stroke="#181412" strokeWidth="3" />
-                <circle cx="112" cy="60" r="20" fill="#FF6B00" stroke="#181412" strokeWidth="3" />
-                <circle cx="88" cy="78" r="16" fill="#FFB800" stroke="#181412" strokeWidth="3" />
-              </svg>
+              <FoodArtVisual
+                slug={featuredAsset.slug}
+                className="h-32 w-full"
+                sizes="(max-width: 768px) 90vw, 360px"
+              />
             </div>
 
             <h3 className="font-display text-2xl font-extrabold uppercase text-charcoal-ink">
-              The Grand Chatkara Feast
+              {featuredAsset.title}
             </h3>
             <p className="mt-2 text-sm font-semibold text-charcoal-ink/80">
-              Shareable street-food platters packed with smoky, tangy, and
-              buttery Punjabi favourites.
+              {featuredAsset.caption}
             </p>
           </motion.div>
         </div>
 
         {/* 3-Card Row */}
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SIGNATURE_ROW.map((card, idx) => (
-            <motion.article
-              key={card.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className={`pop-card flex flex-col justify-between rounded-3xl p-6 ${card.bgClass}`}
-            >
-              <div>
-                <span className="inline-block rounded-full border-2 border-charcoal-ink bg-mango-yellow px-3 py-0.5 font-display text-xs font-extrabold uppercase text-charcoal-ink">
-                  {card.badge}
-                </span>
-                <p className="mt-3 font-gurmukhi text-lg font-extrabold text-chatkare-red">
-                  {card.gurmukhi}
-                </p>
-                <h3 className="font-display text-xl font-extrabold uppercase text-charcoal-ink">
-                  {card.title}
-                </h3>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-charcoal-ink/80">
-                  {card.description}
-                </p>
-              </div>
+          {SIGNATURE_ROW.map((card, idx) => {
+            const asset = foodArtManifest[card.slug];
+            return (
+              <motion.article
+                key={asset.slug}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className={`pop-card flex flex-col justify-between rounded-3xl p-6 ${card.bgClass}`}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-block rounded-full border-2 border-charcoal-ink bg-mango-yellow px-3 py-0.5 font-display text-xs font-extrabold uppercase text-charcoal-ink">
+                      {card.badge}
+                    </span>
+                    <span className="font-display text-[10px] font-extrabold uppercase tracking-wider text-charcoal-ink/60">
+                      Illustrative Brand Visual
+                    </span>
+                  </div>
 
-              <div className="mt-5 pt-2">
-                <ChatkareButton
-                  variant="red"
-                  size="sm"
-                  onClick={onOpenOrderModal}
-                  className="w-full"
-                >
-                  Order Now
-                </ChatkareButton>
-              </div>
-            </motion.article>
-          ))}
+                  <div className="my-4 flex items-center justify-center rounded-2xl border-2 border-charcoal-ink/15 bg-warm-cream/60 p-3">
+                    <FoodArtVisual
+                      slug={asset.slug}
+                      className="h-24 w-full"
+                      sizes="(max-width: 768px) 90vw, 280px"
+                    />
+                  </div>
+
+                  <p className="font-gurmukhi text-lg font-extrabold text-chatkare-red">
+                    {asset.gurmukhi}
+                  </p>
+                  <h3 className="font-display text-xl font-extrabold uppercase text-charcoal-ink">
+                    {asset.title}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-charcoal-ink/80">
+                    {asset.caption}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-2">
+                  <ChatkareButton
+                    variant="red"
+                    size="sm"
+                    onClick={onOpenOrderModal}
+                    className="w-full"
+                  >
+                    Order Now
+                  </ChatkareButton>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
